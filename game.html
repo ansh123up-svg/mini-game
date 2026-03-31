@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fun Mini Game Site</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial;
+        text-align: center;
+        transition: background 0.5s, color 0.5s;
+    }
+
+    .dark {
+        background: #121212;
+        color: white;
+    }
+
+    .light {
+        background: #f5f5f5;
+        color: black;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    /* Game area */
+    #game {
+        position: relative;
+        width: 90%;
+        height: 200px;
+        border: 2px solid #000;
+        margin: 20px auto;
+        overflow: hidden;
+        background: lightblue;
+    }
+
+    #player {
+        width: 40px;
+        height: 40px;
+        background: red;
+        position: absolute;
+        bottom: 0;
+        left: 50px;
+    }
+
+    #obstacle {
+        width: 30px;
+        height: 40px;
+        background: green;
+        position: absolute;
+        bottom: 0;
+        right: -50px;
+        animation: move 2s linear infinite;
+    }
+
+    @keyframes move {
+        0% { right: -50px; }
+        100% { right: 100%; }
+    }
+
+    .jump {
+        animation: jump 0.5s;
+    }
+
+    @keyframes jump {
+        0% { bottom: 0; }
+        50% { bottom: 100px; }
+        100% { bottom: 0; }
+    }
+</style>
+</head>
+
+<body class="light">
+
+<h1>🎮 Mini Game Website</h1>
+
+<button onclick="toggleMode()">🌙 Toggle Dark Mode</button>
+<button onclick="generateRandom()">🎲 Random Message</button>
+
+<p id="quote">Click buttons and play the game!</p>
+
+<div id="game">
+    <div id="player"></div>
+    <div id="obstacle"></div>
+</div>
+
+<p>Press SPACE to jump 🕹️</p>
+
+<script>
+    // Dark mode toggle
+    function toggleMode() {
+        document.body.classList.toggle("dark");
+        document.body.classList.toggle("light");
+    }
+
+    // Random quotes
+    const quotes = [
+        "You're doing great 😎",
+        "Keep playing!",
+        "Try not to hit the obstacle!",
+        "Gaming mode activated 🎮",
+        "You got this 💪"
+    ];
+
+    function generateRandom() {
+        const q = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("quote").innerText = q;
+    }
+
+    // Jump mechanic
+    const player = document.getElementById("player");
+
+    document.addEventListener("keydown", function(event) {
+        if (event.code === "Space") {
+            if (!player.classList.contains("jump")) {
+                player.classList.add("jump");
+                setTimeout(() => {
+                    player.classList.remove("jump");
+                }, 500);
+            }
+        }
+    });
+
+    // Collision detection
+    const obstacle = document.getElementById("obstacle");
+
+    setInterval(() => {
+        const playerTop = parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+        const obstacleLeft = parseInt(window.getComputedStyle(obstacle).getPropertyValue("left"));
+
+        if (obstacleLeft < 90 && obstacleLeft > 40 && playerTop < 40) {
+            alert("💥 Game Over!");
+            obstacle.style.animation = "none";
+        }
+    }, 50);
+</script>
+
+</body>
+</html>
